@@ -18,5 +18,3 @@ In Google's _Grasshopper_ app, there were two modules on animations using D3.js;
 These days, I don’t use raw HTML and CSS as much. Instead, I use **p5.js** to create generative art and fun simulations. It gives me the freedom to turn ideas into visuals quickly. I often follow tutorials from [_The Coding Train_](https://youtube.com/@thecodingtrain?si=Ns8hlVlyuggPPwui), which continues to inspire me.
 
 What started as frustration during a global lockdown turned into a passion for coding and creative expression. And the journey is still going on. I have documented the course content from Google Grasshopper app (app is shut down). You can check it out by clicking [here](https://github.com/glitterB/google-grasshopper).
-
----

@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{title}} | My Portfolio</title>
+  <title>{{title}}</title>
   <link rel="stylesheet" href="{{root}}/static/style.css" />
+  <link rel="icon" href="data:," />
 
   <!-- KaTeX for LaTeX math support -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -52,6 +53,7 @@
   </header>
 
   <main>
+    {{toc}}
     {{content}}
   </main>
 
@@ -59,11 +61,39 @@
     <p>&copy; 2027 Rushikesh Kulkarni | 
       Built with Python &amp; Markdown.</p>
   </footer>
+  <!-- Mermaid.js for flowcharts & diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <!-- Toggle dark-light mode and render Mermaid-->
   <script>
     (function () {
       const toggle = document.getElementById("theme-toggle");
       const hljsLight = document.getElementById("hljs-light");
       const hljsDark = document.getElementById("hljs-dark");
+
+      // 1. Convert <pre><code class="language-mermaid"> to <div class="mermaid"> and store raw source
+      const mermaidDivs = [];
+      document.querySelectorAll("pre code.language-mermaid").forEach((code) => {
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.dataset.source = code.textContent;
+        div.textContent = code.textContent;
+        code.parentElement.replaceWith(div);
+        mermaidDivs.push(div);
+      });
+
+      const renderMermaid = (isDark) => {
+        if (mermaidDivs.length === 0 || typeof mermaid === "undefined") return;
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: isDark ? "dark" : "default"
+        });
+        // Restore raw source & clear processed flag so Mermaid re-renders cleanly
+        mermaidDivs.forEach((div) => {
+          div.removeAttribute("data-processed");
+          div.textContent = div.dataset.source;
+        });
+        mermaid.run({ nodes: mermaidDivs });
+      };
 
       const applyTheme = (theme) => {
         document.documentElement.setAttribute("data-theme", theme);
@@ -72,6 +102,7 @@
         toggle.checked = isDark;
         hljsLight.disabled = isDark;
         hljsDark.disabled = !isDark;
+        renderMermaid(isDark);
       };
 
       const current = document.documentElement.getAttribute("data-theme") || "light";

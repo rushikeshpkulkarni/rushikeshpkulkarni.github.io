@@ -52,11 +52,14 @@ There is mathematical explanation to this called *Scale Invariance*. That is, it
 
 Now a number "X" starts with digit "d" if and only if;
 
-$$log_{10}(d)\leq \left\{log_{10}(x)\right\} \leq log_{10}(d+1) $$
+<div>
+$$
+log_{10}(d)\leq \left\{log_{10}(x)\right\} \leq log_{10}(d+1)
+$$
+</div>
 
-$$i.e.~\left\{log_{10}(x)\right\}$$ 
 
-lies in an interval of length equal to
+i.e. $log_{10}(x)$ lies in an interval of length equal to
 
 $$
 log_{10}(d+1) - log_{10}(d)=log_{10}(1+\frac{1}{d})
@@ -72,5 +75,3 @@ For a simple intuitive sense of this idea, consider following situation. Start w
 **Benford's Law** is one of the most important law in Data Science .It is used by data scientist to identify fake or fabricated data. This is because it is very difficult to manually construct data which satisty **Benford's Law** in real world. Mroe natural the better. Fraudulent data can be identified by simply calculating frequencies of leading digit. **Benford's Law** can be applied to tax form entried, accounting figures etc.
 
 Knowing where **Benford's Law** is applicable & where it is not is the most cruical factor in this aspect.
-
----

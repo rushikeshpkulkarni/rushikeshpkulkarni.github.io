@@ -26,9 +26,10 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
     return meta, text
 
 
-def render_page(template: str, title: str, content_html: str, root_rel: str) -> str:
+def render_page(template: str, title: str, content_html: str, root_rel: str, toc_html: str = "") -> str:
     return (
         template.replace("{{title}}", title)
+        .replace("{{toc}}", toc_html)
         .replace("{{content}}", content_html)
         .replace("{{root}}", root_rel)
     )
@@ -59,6 +60,11 @@ def build():
 
         md.reset()
         body_html = md.convert(body)
+        # Build TOC only if the page has at least 2 headings
+        if md.toc_tokens and len(md.toc_tokens) >= 2:
+            toc_html = f'<nav class="toc"><strong>Contents</strong>{md.toc}</nav>'
+        else:
+            toc_html = ""
 
         title = meta.get("title", rel_path.stem.replace("-", " ").title())
         date = meta.get("date", "")
@@ -69,9 +75,13 @@ def build():
         root_rel = "." if depth == 0 else "/".join([".."] * depth)
 
         # Prepend header for blog/project posts
+# Prepend header for blog/project posts
         header_html = ""
         if rel_path.parts[0] in SECTIONS:
-            date_tag = f'<p class="date">{date}</p>' if date else ""
+            words = len(body.split())
+            read_min = max(1, round(words / 200))
+            meta_parts = [p for p in [date, f"{read_min} min read"] if p]
+            date_tag = f'<p class="date">{" · ".join(meta_parts)}</p>'
             header_html = f"<h1>{title}</h1>\n{date_tag}\n"
             section_entries[rel_path.parts[0]].append({
                 "title": title,
@@ -79,8 +89,8 @@ def build():
                 "summary": summary,
                 "href": out_path.name,
             })
-
-        full_html = render_page(template, title, header_html + body_html, root_rel)
+            
+        full_html = render_page(template, title, header_html + body_html, root_rel, toc_html)
         out_path.write_text(full_html, encoding="utf-8")
         
     # Copy non-Markdown assets (images, PDFs, GIFs) preserving folder structure

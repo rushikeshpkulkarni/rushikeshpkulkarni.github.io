@@ -1,14 +1,9 @@
 ---
 title: "Fuzzy sets in Python"
 summary: "A python code for implementing Fuzzy sets."
+date: 2026-01-31
 ---
 
-[1. Introduction](#1.-Introduction)   
-[2. What is Fuzzy set?](#2.-What-is-Fuzzy-set?)  
-[3. Fuzzy Operations](#3.-Fuzzy-Operations)   
-[4. References](#4.-References)
-
----
 
 
 *Prerequisite: Basic understanding of classical set theory.*

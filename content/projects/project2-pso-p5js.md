@@ -1,6 +1,7 @@
 ---
 title: Particle Swarm Optimization
 summary: Visualizing PSO using p5.js
+date: 2026-02-15
 ---
 ## Overview
 
@@ -13,7 +14,6 @@ Each particle represents a potential solution and moves through the search space
 
 In this project, PSO is visualized using `p5.js` to provide an intuitive understanding of how particles explore the search space and converge toward an optimum.
 
----
 
 ## Optimization Problem
 
@@ -25,7 +25,6 @@ $$
 
 This is a simple convex function with a global minimum at ((0, 0)). The goal of the swarm is to iteratively move particles toward this point.
 
----
 
 ## Particle Representation
 
@@ -53,8 +52,6 @@ show() {
   }
 ```
 
----
-
 ## Swarm Initialization
 
 A swarm consisting of (n) particles is created during the setup phase. At initialization, the fitness of each particle is evaluated, and the global best solution across the swarm is identified.
@@ -81,8 +78,6 @@ function setup() {
   }
 }
 ```
-
----
 
 ## PSO Update Equations
 
@@ -113,7 +108,6 @@ $$
 
 Here, ($i$) denotes the particle index, ($d$) represents the dimensionality of the problem, and ($t$) is the iteration counter.
 
----
 
 ## Particle Update Logic
 
@@ -143,8 +137,6 @@ update() {
     this.pos.add(this.vel);
   }
 ```
-
----
 
 ## Iterative Optimization and Visualization
 
@@ -178,8 +170,6 @@ function draw() {
   ellipse(gBest.x, gBest.y, 10, 10);
 }
 ```
-
----
 
 ## Results
 

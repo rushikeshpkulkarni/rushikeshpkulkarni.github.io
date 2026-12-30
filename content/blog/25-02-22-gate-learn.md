@@ -62,5 +62,3 @@ To summarize, GATE taught me following things,
 3.  Setting up boundaries (Learning to say NO), sacrificing for the good
 
 4.  Getting back up repeatedly despite falling down
-
----
