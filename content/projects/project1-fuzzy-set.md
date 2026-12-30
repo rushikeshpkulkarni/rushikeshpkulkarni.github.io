@@ -4,10 +4,7 @@ summary: "A python code for implementing Fuzzy sets."
 date: 2026-01-31
 ---
 
-
-
 *Prerequisite: Basic understanding of classical set theory.*
-
 
 # 1. Introduction
 
@@ -234,7 +231,7 @@ def bddiff(self, other):
     return result
 ```
 
-To see the full code, please refer GitHub link [here](https://github.com/glitterB/fuzzy-soft).
+To see the full code, please refer GitHub link [here](https://github.com/rushikeshpkulkarni/fuzzy-soft).
 
 
 # 4. References
