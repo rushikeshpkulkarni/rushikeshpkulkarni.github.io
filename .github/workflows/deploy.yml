@@ -3,6 +3,12 @@ name: Build and Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+    paths:
+      - "content/**"
+      - "static/**"
+      - "template.html"
+      - "build.py"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -17,16 +23,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: pip install markdown
-
-      - name: Build site
-        run: python build.py
+      - name: Install dependencies and build site
+        run: |
+          python3 -m pip install --quiet markdown
+          python3 build.py
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
