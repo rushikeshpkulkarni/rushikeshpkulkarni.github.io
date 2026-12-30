@@ -1,0 +1,116 @@
+/* Standard Lux (light) defaults */
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #55595c;
+  --link: #1a1a1a;
+  --link-hover: #0055aa;
+  --border: #e5e5e5;
+  --code-bg: #f6f8fa;
+  --switch-bg: #ccc;
+}
+
+/* Standard Darkly (dark) defaults */
+[data-theme="dark"] {
+  --bg: #222222;
+  --text: #ebebeb;
+  --muted: #adb5bd;
+  --link: #3498db;
+  --link-hover: #5dade2;
+  --border: #444444;
+  --code-bg: #303030;
+  --switch-bg: #375a7f;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Align nav on left and toggle switch on right */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+header nav {
+  display: flex;
+  gap: 1.25rem;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+a, header a {
+  color: var(--link);
+}
+
+a:hover, header a:hover {
+  color: var(--link-hover);
+}
+
+pre {
+  background: var(--code-bg);
+}
+
+.date, .summary, footer {
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Pill-shaped toggle switch */
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--switch-bg);
+  border-radius: 24px;
+  transition: 0.25s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: 0.25s;
+}
+
+.theme-switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
